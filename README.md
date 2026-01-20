@@ -50,3 +50,25 @@
 *   **SQL:** SQLite (локально), Python `sqlite3`.
 *   **BaaS:** Back4app (Parse Platform), REST API.
 *   **Язык:** Python 3.9+.
+
+---
+
+## 📸 Скриншоты
+
+### ER-диаграмма и структура классов
+![ER Diagram](screenshots/mermaid-diagram.png)
+*Структура базы данных*
+
+![Back4app Classes](screenshots/classess_structure.png)
+*Структура классов в Back4app*
+
+### Данные и запросы
+![Filled Data](screenshots/filled_data.png)
+*Наполненные данные в интерфейсе Back4app*
+
+![SQL Queries](screenshots/working_sql_quaries.png)
+*Результаты выполнения SQL-запросов*
+
+### Сравнение
+![Comparison Output](screenshots/comparison.png)
+*Результат работы консольного приложения сравнения*
