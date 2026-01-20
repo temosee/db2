@@ -59,14 +59,14 @@
 ![ER Diagram](screenshots/mermaid-diagram.png)
 *Структура базы данных*
 
-![Back4app Classes](screenshots/classess_structure.png)
+![Back4app Classes](screenshots/classes_structure.png)
 *Структура классов в Back4app*
 
 ### Данные и запросы
 ![Filled Data](screenshots/filled_data.png)
 *Наполненные данные в интерфейсе Back4app*
 
-![SQL Queries](screenshots/working_sql_quaries.png)
+![SQL Queries](screenshots/working_sql_queries.png)
 *Результаты выполнения SQL-запросов*
 
 ### Сравнение
