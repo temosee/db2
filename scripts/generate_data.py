@@ -1,4 +1,5 @@
 import random
+import os
 from faker import Faker
 from datetime import datetime, timedelta
 
@@ -10,7 +11,8 @@ NUM_COURSES = 5
 MODULES_PER_COURSE = 3
 LESSONS_PER_MODULE = 5
 
-output_file = "insert_data.sql"
+output_dir = os.path.join(os.path.dirname(__file__), '..', 'database')
+output_file = os.path.join(output_dir, "insert_data.sql")
 sql_statements = []
 
 def escape_str(s):
@@ -35,7 +37,7 @@ teacher_ids = list(range(1, NUM_TEACHERS + 1))
 student_ids = list(range(NUM_TEACHERS + 1, NUM_TEACHERS + NUM_STUDENTS + 1))
 
 course_ids = []
-lesson_ids = []
+lessson_ids = []
 homework_map = {}
 
 current_course_id = 1

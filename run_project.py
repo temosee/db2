@@ -1,10 +1,17 @@
 import sqlite3
 import os
 
-DB_NAME = "education.db"
+DB_PATH = os.path.join("database", "education.db")
+SCHEMA_PATH = os.path.join("database", "schema.sql")
+INSERT_DATA_PATH = os.path.join("database", "insert_data.sql")
+QUERIES_PATH = os.path.join("database", "queries.sql")
 
 def execute_sql_file(cursor, filename):
     print(f"--- Executing {filename} ---")
+    if not os.path.exists(filename):
+        print(f"Error: {filename} not found.")
+        return
+        
     with open(filename, 'r', encoding='utf-8') as f:
         sql_script = f.read()
     cursor.executescript(sql_script)
@@ -12,17 +19,17 @@ def execute_sql_file(cursor, filename):
 
 def run_queries(cursor):
     print("--- Running Business Logic Queries ---")
-    with open('queries.sql', 'r', encoding='utf-8') as f:
+    if not os.path.exists(QUERIES_PATH):
+        print(f"Error: {QUERIES_PATH} not found.")
+        return
+
+    with open(QUERIES_PATH, 'r', encoding='utf-8') as f:
         queries = f.read().split(';')
     
     for i, query in enumerate(queries):
         if not query.strip(): continue
         
-        # Extract English description from SQL comments
-        lines = query.strip().split('\n')
-        description = lines[0].replace('-- ', '') if lines[0].startswith('--') else f"Query {i+1}"
-        
-        print(f"STEP: {description}")
+        print(f"STEP: Query {i+1}")
         
         try:
             cursor.execute(query)
@@ -45,24 +52,20 @@ def run_queries(cursor):
             print(f"SQL Error: {e}\n")
 
 def main():
-    if os.path.exists(DB_NAME):
-        os.remove(DB_NAME)
+    if os.path.exists(DB_PATH):
+        os.remove(DB_PATH)
     
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
-    execute_sql_file(cursor, 'schema.sql')
-    if os.path.exists('insert_data.sql'):
-        execute_sql_file(cursor, 'insert_data.sql')
-    else:
-        print("Error: insert_data.sql not found!")
-        return
+    execute_sql_file(cursor, SCHEMA_PATH)
+    execute_sql_file(cursor, INSERT_DATA_PATH)
         
     run_queries(cursor)
     
     conn.commit()
     conn.close()
-    print(f"DATABASE {DB_NAME} IS READY FOR REVIEW.")
+    print(f"DATABASE {DB_PATH} IS READY FOR REVIEW.")
 
 if __name__ == "__main__":
     main()

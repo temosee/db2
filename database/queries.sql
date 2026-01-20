@@ -1,4 +1,3 @@
--- 1. Students with more than 2 failed homeworks on course ID=1
 SELECT 
     u.id AS student_id,
     u.name AS student_name,
@@ -21,7 +20,6 @@ WHERE
 GROUP BY u.id, u.name
 HAVING COUNT(h.id) > 2;
 
--- 2. Course structure and average grades (Course ID=1)
 SELECT 
     m.title AS module_title,
     l.title AS lesson_title,
@@ -36,7 +34,6 @@ WHERE m.course_id = 1
 GROUP BY m.id, m.title, m.sort_order, l.id, l.title, l.lesson_type, l.sort_order
 ORDER BY m.sort_order, l.sort_order;
 
--- 3. Submission history for specific student and homework
 SELECT 
     s.attempt_number,
     s.submitted_at,
@@ -53,7 +50,6 @@ WHERE
     AND s.homework_id = 3
 ORDER BY s.attempt_number;
 
--- 4. Teachers rating by review speed
 SELECT 
     u.name AS teacher_name,
     COUNT(r.id) AS reviews_count,

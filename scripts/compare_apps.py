@@ -1,15 +1,17 @@
 import sqlite3
 import requests
 import json
+import os
 
-# Конфигурация Back4app
 APP_ID = 'zwFalisI76gd3T4IuTx9t2jLISXrY614TgU93y9e'
 REST_KEY = 'EiuNHergy8abzskja2mEalmcat4uD1hdPPV3eyib'
+
+DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'database', 'education.db')
 
 def test_sql():
     print("--- Testing Local SQL (SQLite) ---")
     try:
-        conn = sqlite3.connect('education.db')
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("SELECT title FROM courses LIMIT 3")
         rows = cursor.fetchall()
